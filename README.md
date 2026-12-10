@@ -1,6 +1,6 @@
 # US Dog and Cat Food Recalls (FDA, 2012 onward)
 
-Every dog and cat food recall the US Food and Drug Administration has classified since 8 June 2012: 283 recalls covering 1,310 products, from 2012-07-11 to 2026-10-20. Published by [PerBowl](https://perbowl.com/), which builds pet food records from public sources.
+Every dog and cat food recall the US Food and Drug Administration has classified since 8 June 2012: 284 recalls covering 1,314 products, from 2012-07-11 to 2026-11-20. Published by [PerBowl](https://perbowl.com/), which builds pet food records from public sources.
 
 FDA publishes these recalls only through its Data Dashboard and Enforcement Report search, with no bulk download for pet food. This dataset puts them in one place and adds:
 
@@ -11,11 +11,11 @@ FDA publishes these recalls only through its Data Dashboard and Enforcement Repo
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23255873.svg)](https://doi.org/10.5281/zenodo.23255873)
 
-**Version 2026-11-10** · FDA records as loaded on 2026-11-10 · Dataset page: https://perbowl.com/recalls/dataset/ · Search the recalls: https://perbowl.com/recalls/
+**Version 2026-12-10** · FDA records as loaded on 2026-12-10 · Dataset page: https://perbowl.com/recalls/dataset/ · Search the recalls: https://perbowl.com/recalls/
 
 ## Files
 
-### `recalls.csv` (283 rows)
+### `recalls.csv` (284 rows)
 
 One row per recall event: a firm's recall of one or more products, as FDA classified it.
 
@@ -45,7 +45,7 @@ One row per recall event: a firm's recall of one or more products, as FDA classi
 | `fda_url` | url | FDA's record for the first product in the event. |
 | `perbowl_url` | url | The recall's page on PerBowl. |
 
-### `products.csv` (1,310 rows)
+### `products.csv` (1,314 rows)
 
 One row per recalled product in FDA's record.
 
@@ -77,7 +77,7 @@ One row per brand a person confirmed in a recall's product list. A word match al
 | `brand` | string | Brand name on PerBowl. |
 | `perbowl_url` | url | The brand's page on PerBowl. |
 
-### `excluded.csv` (2,363 rows)
+### `excluded.csv` (2,470 rows)
 
 Every FDA veterinary recall row the dog-and-cat filter dropped, with the reason, so the filter can be checked.
 
@@ -108,12 +108,12 @@ Built and checked by Jeremiah Say (https://perbowl.com/about/jeremiah-say/).
 
 | Step | Rows |
 |---|---:|
-| FDA veterinary recall rows, June 2012 on | 3,673 |
-| Left out: animal drug, device or non-food product | −1,286 |
+| FDA veterinary recall rows, June 2012 on | 3,784 |
+| Left out: animal drug, device or non-food product | −1,353 |
 | Left out: not dog or cat food | −483 |
-| Left out: livestock feed or food for other animals | −436 |
-| Left out: recalled by an animal-drug maker or pharmacy | −158 |
-| **Kept: dog and cat food and treats** (283 recalls) | **1,310** |
+| Left out: livestock feed or food for other animals | −438 |
+| Left out: recalled by an animal-drug maker or pharmacy | −196 |
+| **Kept: dog and cat food and treats** (284 recalls) | **1,314** |
 
 Every row left out is in `excluded.csv` with its reason. Recall records come from FDA's Data Dashboard export; lot codes, recall numbers, dates and quantities from FDA's Enforcement Report exports, matched by event and product description. Reason categories and species come from fixed word rules; brand, maker and plant links are reviewed one by one.
 
@@ -121,7 +121,7 @@ All files are UTF-8 CSV with a header row. `event_id` joins them. `datapackage.j
 
 ## What it does not cover
 
-- **Starts in June 2012.** That is the first date in FDA's online recall records. It ends with the latest recall FDA had classified when PerBowl last loaded its records (10 Nov 2026).
+- **Starts in June 2012.** That is the first date in FDA's online recall records. It ends with the latest recall FDA had classified when PerBowl last loaded its records (10 Dec 2026).
 - **Classified recalls only.** A recall a company has announced but FDA has not yet classified is not in it yet. PerBowl's recall alerts cover those from the announcement.
 - **Dog and cat food and treats only.** Animal drugs, livestock feed and food for other animals are left out, as PerBowl's methodology explains. A product that names a dog or cat is always kept.
 - **Lot codes can lag.** They come from FDA's Enforcement Report exports, which PerBowl downloads by hand. A recall classified after the last export can have empty lot codes until the next release.
@@ -129,7 +129,7 @@ All files are UTF-8 CSV with a header row. `event_id` joins them. `datapackage.j
 
 ## How to cite
 
-> PerBowl (2026). US Dog and Cat Food Recalls (FDA, 2012 onward), version 2026-11-10 [Data set]. https://perbowl.com/recalls/dataset/. https://doi.org/10.5281/zenodo.23255873
+> PerBowl (2026). US Dog and Cat Food Recalls (FDA, 2012 onward), version 2026-12-10 [Data set]. https://perbowl.com/recalls/dataset/. https://doi.org/10.5281/zenodo.23255873
 
 Use it for anything, including commercially, under CC BY 4.0: credit PerBowl and link to https://perbowl.com/recalls/dataset/ (or cite the DOI). The FDA fields are in the public domain. See `LICENSE.md` and `CITATION.cff`.
 
